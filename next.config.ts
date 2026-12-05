@@ -32,6 +32,13 @@ const nextConfig: NextConfig = {
     // Não anuncia "X-Powered-By: Next.js" (menos informação para atacantes).
     poweredByHeader: false,
 
+    // Os arquivos do portal são lidos com fs em tempo de execução; sem isto,
+    // a Vercel não os copia para dentro da função e o /portal responde 404.
+    outputFileTracingIncludes: {
+        "/portal/[[...path]]": ["./.portal/**/*"],
+        "/documentation": ["./.portal/portal-build.json"],
+    },
+
     async headers() {
         return [{ source: "/:path*", headers: securityHeaders }];
     },
