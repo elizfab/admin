@@ -55,6 +55,7 @@ Legenda: ⬜ não iniciada · 🟨 em andamento · ✅ concluída · 📋 planej
 | 06 | [`setup/06-setup-deploy`](setup/06-setup-deploy/README.md) | GitHub, Vercel, variáveis por ambiente e backup | ✅ |
 | 07.1 | [`setup/07-novos-modulos/7.1-financeiro`](setup/07-novos-modulos/7.1-financeiro/README.md) | Módulo Financeiro: transações, categorias, resumo mensal e telas | ✅ |
 | 07.1.1 | [`setup/07-novos-modulos/7.1-financeiro/7.1.1-financeiro-construcao`](setup/07-novos-modulos/7.1-financeiro/7.1.1-financeiro-construcao/README.md) | Financeiro → Obra: serviços, pagamentos, fases, compras/parcelas, metas, dashboard e atalho em Nova transação | ✅ |
+| 08 | [`setup/07-novos-modulos/7.2-admin-portal-dev`](setup/07-novos-modulos/7.2-admin-portal-dev/README.md) | Portal Dev protegido, servido pelo Admin em `/portal` (parceiro: `7.3-portal-dev-docs`) | 🟨 |
 
 > Todas as fases (00 a 06) estão **concluídas**: a aplicação está no ar em
 > <https://admin-elizabetefabri.vercel.app/> (produção) com CI no GitHub

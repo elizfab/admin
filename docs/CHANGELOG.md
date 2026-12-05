@@ -51,6 +51,13 @@ tarefa (`T-NNNN`) quando houver. No deploy, a seção `[Não publicado]` vira a 
   Compras, Metas, edição dos dados e novos ambientes; rotas `/new` e Server Actions preservadas.
 - T-0026: Fases passou de chips para tabela com status/ambientes vindos dos serviços; Serviços
   recebeu cabeçalho numerado, descrição e tabela alinhados ao layout de referência.
+- T-0027: **Portal Dev protegido** (Fase 08 / ADR-013): Route Handler `/portal/[[...path]]`
+  entrega o build do Docusaurus de `.portal/` só depois de validar a sessão no banco;
+  `scripts/fetch-portal.mjs` baixa a release `portal-build` no `vercel-build`
+  (`PORTAL_DEV_TOKEN`) ou extrai `PORTAL_ARCHIVE` local; `/documentation` lista as seções
+  e a versão publicada a partir do `portal-build.json`; proxy ganhou `/portal/:path*`;
+  card Documentação do Dashboard passa a "Disponível" (migration + seed).
+- Testes do `LoginForm` cobrindo alternância de senha e estado "Entrando…" (cobertura 100%).
 
 ### Alterado
 

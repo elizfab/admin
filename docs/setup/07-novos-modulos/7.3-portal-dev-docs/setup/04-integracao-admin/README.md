@@ -22,10 +22,10 @@ push na main ─▶ CI: typecheck → build:admin → tar ─▶ release "portal
 
 | # | Onde | Passo | Status |
 |---|---|---|---|
-| 1 | Admin | Fase 08, passo 01 (ADR-007) | ⬜ |
-| 2 | **portal-dev** | [01 — Build para o Admin](01-build-para-o-admin.md) | ⬜ |
-| 3 | **portal-dev** | [02 — CI e release](02-ci-e-release.md) | ⬜ |
-| 4 | Admin | Fase 08, passos 02 a 07, até o item 3 do passo 07 (produção servindo o portal) | ⬜ |
+| 1 | Admin | Fase 08, passo 01 (ADR-013) | ✅ |
+| 2 | **portal-dev** | [01 — Build para o Admin](01-build-para-o-admin.md) | ✅ |
+| 3 | **portal-dev** | [02 — CI e release](02-ci-e-release.md) | ✅ |
+| 4 | Admin | Fase 08, passos 02 a 07, até o item 3 do passo 07 (produção servindo o portal) | 🟨 |
 | 5 | **portal-dev** | [03 — Tornar privado e desligar o Pages](03-tornar-privado.md) | ⬜ |
 | 6 | Admin | Fase 08, passo 07, itens 5 e 6 (ciclo completo) | ⬜ |
 

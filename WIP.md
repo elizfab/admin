@@ -4,7 +4,7 @@
 > ao mudar o estado da sua tarefa). Regras do quadro: `.agents/workflow.md`, seção 4.
 > **Limites:** Em desenvolvimento ≤ 2 · Code Review ≤ 3 · QA ≤ 2.
 
-**Último ID:** T-0026 · **Atualizado em:** 2026-11-20
+**Último ID:** T-0027 · **Atualizado em:** 2026-12-05
 
 ## 🔴 Bloqueado
 
@@ -17,6 +17,7 @@
 |---|---|---|---|---|
 | T-0020 a T-0026 | Pedido do `todo.md` (Actions, abas, Voltar, Construção, Nova obra, contexto, Header, Sidebar e cards) | @coding-2/3 | Claude | 2026-11-20 |
 | ETAPAS 02–05 | Reestruturação Financeiro › Construção (grupos/categorias, abas, aria-current, backend) — `todo.md` | @coding-3 | Devin | 2026-11-20 |
+| T-0027 | Portal Dev protegido em `/portal` (Fase 08 / ADR-013, passos 01–05) | @coding-3 | Devin | 2026-12-05 |
 
 > Uma branch (`feature/t-0020-financeiro-construcao`) para as 5 tarefas, a pedido da Liza.
 

@@ -34,3 +34,15 @@
 - A cor do avatar é `--user-avatar-background`, definida nos dois temas, sem cor fixa em
 	componentes. As rotas privadas `/help` e `/settings` usam o `EmptyState` enquanto o conteúdo
 	específico não estiver disponível.
+
+## Portal Dev protegido (T-0027, ADR-013)
+
+- O build do Docusaurus fica em `.portal/` (fora de `public/` e do Git): só o Route Handler
+  `/portal/[[...path]]` entrega arquivos, e só depois de `getSession()` validar a sessão no banco.
+- Todo arquivo do portal sai com `Cache-Control: private` (a CDN nunca guarda cópia) e
+  `X-Robots-Tag: noindex`; caminhos com `..` ou fora de `.portal/` respondem 404.
+- `vercel-build` roda `scripts/fetch-portal.mjs` antes do `next build`: `PORTAL_ARCHIVE` extrai
+  um `.tar.gz` local, `PORTAL_DEV_TOKEN` baixa a release `portal-build` do `portal-dev`; na Vercel
+  sem token o deploy falha de propósito.
+- `/documentation` lê `portal-build.json` (commit, data e seções) e usa `<a>` para `/portal`
+  (Route Handler, não página Next).
