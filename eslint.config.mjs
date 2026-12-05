@@ -19,6 +19,8 @@ const eslintConfig = defineConfig([
         "test-results/**",
         "blob-report/**",
         "playwright/.cache/**",
+        // Build do Portal Dev baixado no deploy (código gerado pelo Docusaurus):
+        ".portal/**",
     ]),
 ]);
 

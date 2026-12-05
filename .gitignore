@@ -60,3 +60,6 @@ graphify-out/
 
 # Configuração pessoal do Claude Code (hooks do graphify com caminho absoluto da máquina)
 .claude/settings.local.json
+
+# portal-dev (build do Docusaurus baixado no deploy; conteúdo privado)
+/.portal/
