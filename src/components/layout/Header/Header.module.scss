@@ -17,12 +17,10 @@
   }
 }
 
-.greeting {
-  margin: 0;
-  overflow: hidden;
-  font-weight: 600;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.headerSlot {
+  flex: 1;
+  min-width: 0;
+  min-height: $space-6;
 }
 
 .actions {
@@ -30,4 +28,26 @@
   align-items: center;
   flex-shrink: 0;
   gap: $space-2;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--text-color-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text-color);
+    background: var(--background);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
 }

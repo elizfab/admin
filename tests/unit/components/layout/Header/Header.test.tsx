@@ -8,14 +8,17 @@ jest.mock("next/navigation", () => ({
 jest.mock("@/lib/auth/auth-client", () => ({ authClient: { signOut: jest.fn() } }));
 
 describe("Header", () => {
-    it("é o banner da página, com o título e as ações (tema e conta)", () => {
+    it("é o banner da página, com área reservada e as ações", () => {
         render(<Header userName="Liza" />);
 
         const banner = screen.getByRole("banner");
-        expect(within(banner).getByText("Painel administrativo")).toBeInTheDocument();
+        expect(
+            within(banner).getByLabelText("Área reservada para filtro ou logotipo"),
+        ).toBeInTheDocument();
         expect(
             within(banner).getByRole("button", { name: "Ativar tema escuro" }),
         ).toBeInTheDocument();
+        expect(within(banner).getByRole("button", { name: "Notificações" })).toBeInTheDocument();
         expect(within(banner).getByRole("button", { name: /Liza/ })).toBeInTheDocument();
     });
 });

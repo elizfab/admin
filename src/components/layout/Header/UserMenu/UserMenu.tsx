@@ -18,12 +18,24 @@ import { useSignOut } from "./useSignOut";
 /** Menu da conta no Header: renderiza; sair fica no useSignOut. */
 export function UserMenu({ userName }: UserMenuProps) {
     const signOut = useSignOut();
+    const initials = userName
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0]?.toUpperCase())
+        .join("");
 
     return (
         <DropdownMenu>
             <DropdownMenuTrigger className={styles.userButton}>
-                <UserRound size={18} aria-hidden="true" />
-                <span className={styles.userName}>{userName}</span>
+                <span className={styles.avatar} aria-hidden="true">
+                    {initials}
+                </span>
+                <span className={styles.userDetails}>
+                    <span className={styles.userName}>{userName}</span>
+                    <span className={styles.userRole}>Admin</span>
+                </span>
                 <ChevronDown size={16} aria-hidden="true" />
             </DropdownMenuTrigger>
 
