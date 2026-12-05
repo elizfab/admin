@@ -1,6 +1,6 @@
 import {
-    categoriasDoGrupo,
     categoriaLabel,
+    categoriasDoGrupo,
     grupoDaCategoria,
     gruposDaObra,
     OBRA_CATEGORIAS,
@@ -8,6 +8,7 @@ import {
     obraCategoriaIds,
 } from "@/modules/construction/constants/categories";
 import {
+    createPhaseSchema,
     createProjectSchema,
     createServiceSchema,
     updateProjectSchema,
@@ -34,6 +35,15 @@ describe("catálogo de grupos e categorias (fonte única)", () => {
             "escritorio-lavanderia",
             "banheiro-lavanderia",
         ]);
+    });
+
+    it("Residência é uma categoria do catálogo e do grupo Residência", () => {
+        expect(categoriasDoGrupo("residencia")).toEqual([
+            expect.objectContaining({ id: "residencia", label: "Residência" }),
+        ]);
+        expect(
+            createProjectSchema.parse({ name: "Obra residencial", categoryIds: ["residencia"] }),
+        ).toMatchObject({ categoryIds: ["residencia"] });
     });
 
     it("grupoDaCategoria e categoriaLabel resolvem pelo catálogo", () => {
@@ -72,6 +82,18 @@ describe("createProjectSchema — categoryIds", () => {
         const result = createProjectSchema.safeParse({ ...base, categoryIds: ["inventada"] });
 
         expect(result.success).toBe(false);
+    });
+});
+
+describe("createPhaseSchema — areaId", () => {
+    it("aceita ambiente opcional da obra", () => {
+        expect(
+            createPhaseSchema.parse({ number: "2", name: "Revestimento", areaId: "area-1" }),
+        ).toMatchObject({ number: 2, areaId: "area-1" });
+    });
+
+    it("trata ambiente vazio como ausente", () => {
+        expect(createPhaseSchema.parse({ number: "2", areaId: "" }).areaId).toBeUndefined();
     });
 });
 

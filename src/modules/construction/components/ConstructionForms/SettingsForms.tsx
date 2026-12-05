@@ -1,13 +1,13 @@
 "use client";
 
-import { useTransition } from "react";
-import { useActionState } from "react";
+import { useActionState, useTransition } from "react";
 
 import { Button } from "@/components/ui/Button/Button";
+import { cn } from "@/lib/utils/cn";
 
-import { OBRA_CATEGORIAS, OBRA_GRUPOS } from "../../constants/categories";
 import type { FormState } from "../../actions/project.actions";
 import { unpayInstallmentAction } from "../../actions/purchase.actions";
+import { OBRA_CATEGORIAS } from "../../constants/categories";
 import styles from "./ConstructionForms.module.scss";
 
 // ─── Formulário da obra (configuração) ────────────────────────
@@ -15,6 +15,7 @@ import styles from "./ConstructionForms.module.scss";
 export function ProjectSettingsForm({
     action,
     project,
+    className,
 }: {
     action: (state: FormState, formData: FormData) => Promise<FormState>;
     project: {
@@ -23,12 +24,13 @@ export function ProjectSettingsForm({
         plannedEndDate: string | null;
         categoryIds?: string[];
     };
+    className?: string;
 }) {
     const [state, formAction, pending] = useActionState(action, null);
     const errors = state?.fieldErrors;
 
     return (
-        <form action={formAction} className={styles.form} noValidate>
+        <form action={formAction} className={cn(styles.form, className)} noValidate>
             {state?.message && (
                 <p className={styles.formError} role="alert">
                     {state.message}
@@ -41,6 +43,7 @@ export function ProjectSettingsForm({
                     id="name"
                     name="name"
                     defaultValue={project.name}
+                    placeholder="Ex.: Construção do eitão"
                     required
                     maxLength={80}
                     aria-invalid={Boolean(errors?.name)}
@@ -77,26 +80,19 @@ export function ProjectSettingsForm({
                 {errors?.categoryIds && (
                     <p className={styles.fieldError}>{errors.categoryIds[0]}</p>
                 )}
-                {OBRA_GRUPOS.map((grupo) => {
-                    const categorias = OBRA_CATEGORIAS.filter((c) => c.grupoId === grupo.id);
-                    if (categorias.length === 0) return null;
-                    return (
-                        <div key={grupo.id} className={styles.categoryGroup}>
-                            <span className={styles.categoryGroupLabel}>{grupo.label}</span>
-                            {categorias.map((categoria) => (
-                                <label key={categoria.id} className={styles.checkbox}>
-                                    <input
-                                        type="checkbox"
-                                        name="categoryIds"
-                                        value={categoria.id}
-                                        defaultChecked={project.categoryIds?.includes(categoria.id)}
-                                    />
-                                    {categoria.label}
-                                </label>
-                            ))}
-                        </div>
-                    );
-                })}
+                <div className={styles.categoryGroup}>
+                    {OBRA_CATEGORIAS.map((categoria) => (
+                        <label key={categoria.id} className={styles.checkbox}>
+                            <input
+                                type="checkbox"
+                                name="categoryIds"
+                                value={categoria.id}
+                                defaultChecked={project.categoryIds?.includes(categoria.id)}
+                            />
+                            {categoria.label}
+                        </label>
+                    ))}
+                </div>
             </fieldset>
 
             <div className={styles.actions}>
@@ -151,9 +147,11 @@ export function AddAreaForm({
 export function AddPhaseForm({
     action,
     suggestedNumber,
+    areas,
 }: {
     action: (state: FormState, formData: FormData) => Promise<FormState>;
     suggestedNumber: number;
+    areas?: { id: string; name: string }[];
 }) {
     const [state, formAction, pending] = useActionState(action, null);
     const errors = state?.fieldErrors;
@@ -186,6 +184,17 @@ export function AddPhaseForm({
                     Nome da fase
                 </label>
                 <input id="phase-name" name="name" placeholder="Nome (opcional)" maxLength={60} />
+            </div>
+            <div className={styles.field}>
+                <label htmlFor="phase-area">Ambiente</label>
+                <select id="phase-area" name="areaId" defaultValue="">
+                    <option value="">Geral</option>
+                    {(areas ?? []).map((area) => (
+                        <option key={area.id} value={area.id}>
+                            {area.name}
+                        </option>
+                    ))}
+                </select>
             </div>
             {errors?.number && <p className={styles.fieldError}>{errors.number[0]}</p>}
             <Button type="submit" disabled={pending}>

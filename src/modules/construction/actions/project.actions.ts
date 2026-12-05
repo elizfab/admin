@@ -132,6 +132,7 @@ export async function addPhaseAction(
         const parsed = createPhaseSchema.safeParse({
             number: text(formData, "number"),
             name: text(formData, "name") || undefined,
+            areaId: text(formData, "areaId") || undefined,
         });
 
         if (!parsed.success) throw new ValidationError(toFieldErrors(parsed.error));

@@ -27,7 +27,7 @@ export const constructionRepository = {
      */
     listProjectCards(
         ownerId: string,
-        filter: { categoryId?: string; uncategorized?: boolean },
+        filter: { categoryId?: string; categoryIds?: string[]; uncategorized?: boolean },
         page: { offset: number; limit: number },
     ) {
         return prisma.constructionProject.findMany({
@@ -35,9 +35,11 @@ export const constructionRepository = {
                 ownerId,
                 ...(filter.categoryId
                     ? { categoryIds: { has: filter.categoryId } }
-                    : filter.uncategorized
-                      ? { categoryIds: { isEmpty: true } }
-                      : {}),
+                    : filter.categoryIds
+                      ? { categoryIds: { hasSome: filter.categoryIds } }
+                      : filter.uncategorized
+                        ? { categoryIds: { isEmpty: true } }
+                        : {}),
             },
             select: {
                 id: true,
@@ -45,6 +47,18 @@ export const constructionRepository = {
                 startDate: true,
                 plannedEndDate: true,
                 categoryIds: true,
+                services: {
+                    select: {
+                        contractedCents: true,
+                        payments: { select: { amountCents: true } },
+                    },
+                },
+                purchases: {
+                    select: {
+                        totalCents: true,
+                        installments: { select: { amountCents: true, paidOn: true } },
+                    },
+                },
             },
             orderBy: [{ startDate: { sort: "desc", nulls: "last" } }, { id: "asc" }],
             skip: page.offset,
@@ -65,7 +79,7 @@ export const constructionRepository = {
             where: ownedProject(ownerId, projectId),
             include: {
                 areas: { orderBy: { name: "asc" } },
-                phases: { orderBy: { number: "asc" } },
+                phases: { include: { area: true }, orderBy: { number: "asc" } },
             },
         });
     },

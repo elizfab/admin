@@ -32,6 +32,12 @@ export const OBRA_CATEGORIAS = [
         shortLabel: "Banheiro",
         grupoId: "lavanderia",
     },
+    {
+        id: "residencia",
+        label: "Residência",
+        shortLabel: "Residência",
+        grupoId: "residencia",
+    },
 ] as const;
 
 export type ObraCategoriaId = (typeof OBRA_CATEGORIAS)[number]["id"];

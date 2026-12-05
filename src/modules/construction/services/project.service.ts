@@ -22,7 +22,7 @@ export const PROJECT_CARDS_PAGE_SIZE = 12;
  */
 export async function listProjectCards(
     ownerId: string,
-    filter: { categoryId?: string; uncategorized?: boolean },
+    filter: { categoryId?: string; categoryIds?: string[]; uncategorized?: boolean },
     offset = 0,
 ) {
     const rows = await constructionRepository.listProjectCards(ownerId, filter, {
@@ -31,8 +31,42 @@ export async function listProjectCards(
     });
     const hasMore = rows.length > PROJECT_CARDS_PAGE_SIZE;
 
+    const items = hasMore ? rows.slice(0, PROJECT_CARDS_PAGE_SIZE) : rows;
+
     return {
-        items: hasMore ? rows.slice(0, PROJECT_CARDS_PAGE_SIZE) : rows,
+        items: items.map((project) => {
+            const services = project.services ?? [];
+            const purchases = project.purchases ?? [];
+            const investmentCents =
+                services.reduce((total, service) => total + service.contractedCents, 0) +
+                purchases.reduce((total, purchase) => total + purchase.totalCents, 0);
+            const paidCents =
+                services.reduce(
+                    (total, service) =>
+                        total +
+                        service.payments.reduce((paid, payment) => paid + payment.amountCents, 0),
+                    0,
+                ) +
+                purchases.reduce(
+                    (total, purchase) =>
+                        total +
+                        purchase.installments
+                            .filter((installment) => installment.paidOn)
+                            .reduce((paid, installment) => paid + installment.amountCents, 0),
+                    0,
+                );
+
+            return {
+                id: project.id,
+                name: project.name,
+                startDate: project.startDate,
+                plannedEndDate: project.plannedEndDate,
+                categoryIds: project.categoryIds,
+                investmentCents,
+                paidCents,
+                remainingCents: Math.max(0, investmentCents - paidCents),
+            };
+        }),
         hasMore,
     };
 }
@@ -130,8 +164,18 @@ export async function addArea(ownerId: string, projectId: string, input: CreateA
 export async function addPhase(ownerId: string, projectId: string, input: CreatePhaseInput) {
     await getProject(ownerId, projectId);
 
+    if (input.areaId) {
+        const area = await prisma.constructionArea.findFirst({
+            where: { id: input.areaId, projectId },
+        });
+        if (!area) throw new ValidationError({ areaId: ["Ambiente inválido para esta obra."] });
+    }
+
     try {
-        return await prisma.constructionPhase.create({ data: { ...input, projectId } });
+        return await prisma.constructionPhase.create({
+            data: { ...input, projectId },
+            include: { area: true },
+        });
     } catch (error) {
         if (isUniqueConstraintError(error)) {
             throw new ConflictError("Essa fase já existe nesta obra.");
