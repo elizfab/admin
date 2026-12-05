@@ -93,6 +93,38 @@ describe("listProjectCards", () => {
             { offset: 12, limit: PROJECT_CARDS_PAGE_SIZE },
         );
     });
+
+    it("calcula investimento, pago e saldo a partir de serviços e compras", async () => {
+        repo.listProjectCards.mockResolvedValue([
+            {
+                id: "p1",
+                name: "Lavanderia",
+                startDate: null,
+                plannedEndDate: null,
+                categoryIds: ["lavanderia"],
+                services: [{ contractedCents: 360000, payments: [{ amountCents: 360000 }] }],
+                purchases: [
+                    {
+                        totalCents: 100000,
+                        installments: [
+                            { amountCents: 50000, paidOn: new Date("2026-01-01") },
+                            { amountCents: 50000, paidOn: null },
+                        ],
+                    },
+                ],
+            },
+        ] as never);
+
+        await expect(listProjectCards(OWNER, { categoryId: "lavanderia" })).resolves.toMatchObject({
+            items: [
+                {
+                    investmentCents: 460000,
+                    paidCents: 410000,
+                    remainingCents: 50000,
+                },
+            ],
+        });
+    });
 });
 
 describe("countProjectsByCategory", () => {

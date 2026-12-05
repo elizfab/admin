@@ -26,5 +26,6 @@ export const config = {
         "/finance/:path*",
         "/documentation/:path*",
         "/projects/:path*",
+        "/portal/:path*",
     ],
 };

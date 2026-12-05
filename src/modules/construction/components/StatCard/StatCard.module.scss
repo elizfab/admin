@@ -2,13 +2,32 @@
 
 .card {
   display: flex;
-  flex-direction: column;
-  gap: $space-1;
+  align-items: center;
+  flex-direction: row;
+  gap: $space-3;
   min-width: 0;
   padding: $space-4;
   background: var(--card-background);
   border: 1px solid var(--border);
   border-radius: $radius-lg;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 55px;
+  width: 6%;
+  height: 60px;
+  color: var(--stat-icon-color, var(--text-color));
+  background: var(--stat-icon-background, var(--selection-color));
+  border-radius: $radius-sm;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  min-width: 0;
 }
 
 .label {
@@ -34,4 +53,19 @@
 
 .ok .value {
   color: var(--green);
+}
+
+.default {
+  --stat-icon-color: var(--blue);
+  --stat-icon-background: color-mix(in srgb, var(--blue) 16%, var(--card-background));
+}
+
+.ok {
+  --stat-icon-color: var(--green);
+  --stat-icon-background: color-mix(in srgb, var(--green) 16%, var(--card-background));
+}
+
+.alert {
+  --stat-icon-color: var(--orange);
+  --stat-icon-background: color-mix(in srgb, var(--orange) 16%, var(--card-background));
 }

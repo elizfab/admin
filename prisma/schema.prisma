@@ -251,8 +251,9 @@ model ConstructionArea {
   name      String @db.VarChar(60)
   projectId String
 
-  project   ConstructionProject   @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  services  ConstructionService[]
+  project  ConstructionProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  phases   ConstructionPhase[]
+  services ConstructionService[]
   purchases MaterialPurchase[]
   goals     ConstructionGoal[]
 
@@ -266,8 +267,10 @@ model ConstructionPhase {
   number    Int
   name      String? @db.VarChar(60)
   projectId String
+  areaId    String?
 
   project  ConstructionProject   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  area     ConstructionArea?      @relation(fields: [areaId], references: [id], onDelete: SetNull)
   services ConstructionService[]
 
   @@unique([projectId, number])

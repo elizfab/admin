@@ -41,6 +41,23 @@ tarefa (`T-NNNN`) quando houver. No deploy, a seção `[Não publicado]` vira a 
   que faltavam em `transaction.service.ts`; cobertura total 46,52% → 55,55%.
 - T-0019: testes do Header (`Header`, `ThemeToggle`, `useTheme`, `theme.utils`, `UserMenu`, `useSignOut`):
   de 0% para 100% de cobertura em `Header.tsx` e `UserMenu.tsx`.
+- T-0025: Header com área reservada para filtro/logotipo, tema, notificações e menu de usuário
+  com iniciais; Sidebar com recolhimento, links inferiores e páginas privadas de Ajuda e Configurações.
+- T-0026: Construção com cards de grupo ativos, categoria Residência no catálogo, botão Nova obra
+  na barra superior, modal remodelado com Dialog Radix e cards de obras com progresso e valores derivados.
+- T-0026: detalhe da obra com botão Editar obra ampliado, status ao lado do título, ícones nos
+  indicadores, barra de progresso do cronograma e cores semânticas em Metas, Mão de obra e Materiais.
+- T-0026: abas do detalhe da obra com ações em modais Radix para Fases, Serviços, Pagamentos,
+  Compras, Metas, edição dos dados e novos ambientes; rotas `/new` e Server Actions preservadas.
+- T-0026: Fases passou de chips para tabela com status/ambientes vindos dos serviços; Serviços
+  recebeu cabeçalho numerado, descrição e tabela alinhados ao layout de referência.
+- T-0027: **Portal Dev protegido** (Fase 08 / ADR-013): Route Handler `/portal/[[...path]]`
+  entrega o build do Docusaurus de `.portal/` só depois de validar a sessão no banco;
+  `scripts/fetch-portal.mjs` baixa a release `portal-build` no `vercel-build`
+  (`PORTAL_DEV_TOKEN`) ou extrai `PORTAL_ARCHIVE` local; `/documentation` lista as seções
+  e a versão publicada a partir do `portal-build.json`; proxy ganhou `/portal/:path*`;
+  card Documentação do Dashboard passa a "Disponível" (migration + seed).
+- Testes do `LoginForm` cobrindo alternância de senha e estado "Entrando…" (cobertura 100%).
 
 ### Alterado
 
@@ -67,6 +84,8 @@ tarefa (`T-NNNN`) quando houver. No deploy, a seção `[Não publicado]` vira a 
   `ThemeToggle.tsx`) e `UserMenu/` (`UserMenu.tsx`, `UserMenu.types.ts`, `useSignOut.ts`), cada um
   com o seu SCSS; o `Header.module.scss` fica só com os estilos do Header. Sem mudança visual.
 - T-0019: arquivos só de tipos (`*.types.ts`) saem da meta de cobertura, como as pastas `types/`.
+- T-0025: o título "Painel administrativo" sai do Header; o avatar usa o token `--user-avatar-background`
+  nos dois temas, e os links Ajuda/Configurações ficam no rodapé da Sidebar.
 - T-0017: `ALTERACOES-2026-11-15.md` sai da raiz para
   `docs/setup/06-setup-deploy/registros/2026-11-15-identidade-visual-e-vercel.md`.
 - T-0011: código inteiro formatado uma vez com o Prettier (commit `5ba40ff`, ignorado no blame).

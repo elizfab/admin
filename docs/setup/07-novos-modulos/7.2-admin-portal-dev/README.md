@@ -48,12 +48,12 @@ A ordem foi pensada para o portal **nunca ficar fora do ar**: o GitHub Pages só
 
 | # | Onde | Passo | O que entrega | Status |
 |---|---|---|---|---|
-| 01 | Admin | [Decisão e arquitetura](01-decisao-e-arquitetura.md) | ADR-007 registrada | ⬜ |
+| 01 | Admin | [Decisão e arquitetura](01-decisao-e-arquitetura.md) | ADR-007 registrada | ✅ |
 | — | portal-dev | Fase 04, passos 01 e 02 (em `portal-dev/docs/`) | Build com `baseUrl: /portal/` e release `portal-build` | ⬜ |
-| 02 | Admin | [Baixar o pacote do portal](02-baixar-o-pacote.md) | `scripts/fetch-portal.mjs` e `.portal/` | ⬜ |
-| 03 | Admin | [Servir o portal com sessão](03-servir-com-sessao.md) | Route Handler `/portal`, cache privado, proxy | ⬜ |
-| 04 | Admin | [Página Documentação](04-pagina-documentacao.md) | `/documentation` com seções e versão publicada | ⬜ |
-| 05 | Admin | [Testes](05-testes.md) | 15 unitários + 5 E2E (com portal falso) | ⬜ |
+| 02 | Admin | [Baixar o pacote do portal](02-baixar-o-pacote.md) | `scripts/fetch-portal.mjs` e `.portal/` | ✅ |
+| 03 | Admin | [Servir o portal com sessão](03-servir-com-sessao.md) | Route Handler `/portal`, cache privado, proxy | ✅ |
+| 04 | Admin | [Página Documentação](04-pagina-documentacao.md) | `/documentation` com seções e versão publicada | ✅ |
+| 05 | Admin | [Testes](05-testes.md) | 15 unitários + 5 E2E (com portal falso) | ✅ |
 | 06 | Admin + portal-dev | [Token, deploy hook e variáveis](06-token-e-variaveis.md) | `PORTAL_DEV_TOKEN`, `ADMIN_DEPLOY_HOOK`, `ADMIN_URL` | ⬜ |
 | 07 | Admin + portal-dev | [Deploy e fim do acesso público](07-deploy-e-validacao.md) | Produção servindo `/portal`; repositório privado; Pages desligado | ⬜ |
 

@@ -15,6 +15,9 @@ describe("ConstructionProjectGrid", () => {
                         startDate: day("2026-12-01"),
                         plannedEndDate: day("2027-02-28"),
                         categoryIds: ["lavanderia"],
+                        investmentCents: 360000,
+                        paidCents: 360000,
+                        remainingCents: 0,
                     },
                     { id: "p2", name: "Lavanderia", startDate: null, plannedEndDate: null },
                 ]}
@@ -29,17 +32,18 @@ describe("ConstructionProjectGrid", () => {
             "href",
             "/finance/construction/p1",
         );
-        expect(
-            telhado.getByText("Início 01/12/2026 · Fim previsto 28/02/2027"),
-        ).toBeInTheDocument();
+        expect(telhado.getByText("01/12/2026 · 28/02/2027")).toBeInTheDocument();
         expect(telhado.getByText("Lavanderia")).toBeInTheDocument();
+        expect(telhado.getByLabelText("Progresso: 100%")).toBeInTheDocument();
+        expect(telhado.getAllByText("R$ 3.600,00")).toHaveLength(2);
+        expect(telhado.getByText("R$ 0,00")).toBeInTheDocument();
         // "Abrir obra" abre a página de detalhes (OBRA-R18: era "Configurar").
         expect(telhado.getByRole("link", { name: "Abrir a obra Telhado da casa" })).toHaveAttribute(
             "href",
             "/finance/construction/p1",
         );
 
-        expect(within(cards[1]).getByText("Sem data de início")).toBeInTheDocument();
+        expect(within(cards[1]).getByText("Sem datas definidas")).toBeInTheDocument();
     });
 
     it("'Ver mais' só aparece no ÚLTIMO card e só quando hasMore", () => {

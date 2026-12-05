@@ -1,0 +1,22 @@
+@use "@/styles/abstracts" as *;
+
+.content {
+  width: calc(100% - #{$space-6});
+  max-width: 640px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto $space-3;
+  color: var(--accent-color);
+  background: var(--selection-color);
+  border-radius: 50%;
+}
+
+.content > h2,
+.content > p {
+  text-align: center;
+}

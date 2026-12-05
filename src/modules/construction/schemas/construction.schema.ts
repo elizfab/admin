@@ -97,6 +97,7 @@ export const createPhaseSchema = z.object({
         .min(1, { error: "A fase começa em 1." })
         .max(99),
     name: optionalText(60),
+    areaId: optionalId,
 });
 
 // ─── Serviços contratados ─────────────────────────────────────

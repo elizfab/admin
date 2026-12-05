@@ -1,0 +1,39 @@
+@use "@/styles/abstracts" as *;
+
+.content {
+  max-width: 520px;
+  padding: $space-5;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto $space-3;
+  color: var(--accent-color);
+  background: var(--selection-color);
+  border-radius: $radius-md;
+}
+
+.title,
+.description {
+  text-align: center;
+}
+
+.form {
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.form :global(fieldset) {
+  padding: $space-3;
+}
+
+.form :global(.actions) {
+  justify-content: space-between;
+  padding-top: $space-2;
+}

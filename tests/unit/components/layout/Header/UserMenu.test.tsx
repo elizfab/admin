@@ -18,6 +18,14 @@ function openMenu() {
 }
 
 describe("UserMenu", () => {
+    it("mostra as iniciais e o tipo de usuária", () => {
+        render(<UserMenu userName="Elizabete Fabri" />);
+
+        expect(screen.getByText("EF")).toBeInTheDocument();
+        expect(screen.getByText("Elizabete Fabri")).toBeInTheDocument();
+        expect(screen.getByText("Admin")).toBeInTheDocument();
+    });
+
     it("mostra o nome da usuária no botão (visível no desktop, sempre acessível)", () => {
         render(<UserMenu userName="Liza" />);
 

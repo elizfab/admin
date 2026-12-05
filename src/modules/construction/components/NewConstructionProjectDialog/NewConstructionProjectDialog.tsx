@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { FilePlus2, Plus } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/Button/Button";
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/Dialog/Dialog";
 
 import { ProjectSettingsForm } from "../ConstructionForms/SettingsForms";
+import styles from "./NewConstructionProjectDialog.module.scss";
 import type { NewConstructionProjectDialogProps } from "./NewConstructionProjectDialog.types";
 
 const EMPTY_PROJECT = {
@@ -40,19 +41,27 @@ export function NewConstructionProjectDialog({ action }: NewConstructionProjectD
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
             <DialogTrigger asChild>
-                <Button>
+                <Button size="3" variant="soft">
                     <Plus size={16} aria-hidden="true" />
                     Nova obra
                 </Button>
             </DialogTrigger>
 
-            <DialogContent>
-                <DialogTitle>Nova obra</DialogTitle>
-                <DialogDescription>
+            <DialogContent className={styles.content}>
+                <div className={styles.icon} aria-hidden="true">
+                    <FilePlus2 size={30} />
+                </div>
+                <DialogTitle className={styles.title}>Nova obra</DialogTitle>
+                <DialogDescription className={styles.description}>
                     A obra já nasce com o ambiente “Geral” e a “Fase 01”. Campos com * são
                     obrigatórios; categorias organizam a obra nos grupos da aba Construção.
                 </DialogDescription>
-                <ProjectSettingsForm key={formKey} action={action} project={EMPTY_PROJECT} />
+                <ProjectSettingsForm
+                    key={formKey}
+                    action={action}
+                    project={EMPTY_PROJECT}
+                    className={styles.form}
+                />
             </DialogContent>
         </Dialog>
     );

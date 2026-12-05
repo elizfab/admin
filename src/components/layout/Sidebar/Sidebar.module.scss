@@ -19,11 +19,54 @@
   }
 }
 
+.sidebarCollapsed {
+  @include up("lg") {
+    width: $sidebar-width-collapsed;
+  }
+
+  .label {
+    @include visually-hidden;
+  }
+
+  .item {
+    justify-content: center;
+    padding-right: $space-3;
+    padding-left: $space-3;
+  }
+
+  .brand {
+    justify-content: center;
+  }
+}
+
 .brand {
   display: flex;
   align-items: center;
   gap: $space-3;
   font-weight: 600;
+}
+
+.collapseButton {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  color: var(--text-color-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text-color);
+    background: var(--background);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
 }
 
 .brandMark {
@@ -44,6 +87,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.footerNav {
+  margin-top: auto;
 }
 
 .item {

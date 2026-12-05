@@ -5,11 +5,11 @@
   align-items: center;
   flex-shrink: 0;
   gap: $space-1;
-  padding: $space-2 $space-3;
+  padding: $space-1 $space-2;
   color: var(--text-color);
   background: transparent;
-  border: 1px solid var(--border);
-  border-radius: $radius-sm;
+  border: 0;
+  border-radius: $radius-md;
   cursor: pointer;
 
   &:hover {
@@ -21,11 +21,36 @@
   }
 }
 
-// No celular mostra só o ícone; o nome continua acessível.
-.userName {
-  @include visually-hidden;
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  color: var(--user-avatar-text);
+  background: var(--user-avatar-background);
+  border-radius: 50%;
+  font-weight: 700;
+}
 
-  @include up("md") {
-    @include visually-shown;
-  }
+.userDetails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  margin: 0 $space-1;
+}
+
+.userName {
+  max-width: 140px;
+  overflow: hidden;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.userRole {
+  color: var(--text-color-secondary);
+  font-size: $font-size-xs;
 }

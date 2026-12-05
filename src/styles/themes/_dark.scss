@@ -5,16 +5,18 @@
   color-scheme: dark;
 
   // Superfícies
-  --background: #282a36;
-  --card-background: #353747;
-  --table-background: #353747;
+  --background: #111a24;
+  --card-background: #1d2633;
+  --table-background: #1d2633;
   --light-grey: #44475a;
   --very-light-grey: #343746;
   --overlay-surface-background: #343746;
   --input-color: #21222c;
 
   // Seleção e bordas
-  --selection-color: #44475a;
+  --selection-color: #35335b;
+  --tab-active-background: #1e2734;
+  --construction-tab-active-background: #2c2a4b;
   --medium-grey: #44475a;
   --border: #44475a;
 
@@ -24,22 +26,25 @@
   --indigo: #6272a4;
 
   // Cores de destaque
-  --accent-color: #bd93f9;
-  --blue: #93bff9;
-  --purple: #bd93f9;
+  --accent-color: #ad7cf1;
+  --accent-color-tab-card: #6c46c3;
+  --user-avatar-background: #6e5bef;
+  --user-avatar-text: #ffffff;
+  --blue: #2f6cdf;
+  --purple: #b07dfa;
   --cyan: #8be9fd;
-  --teal: #8be9fd;
-  --green: #50fa7b;
+  --teal: #8bf5fd;
+  --green: #35c256;
   --orange: #e6681a;
   --brown: #ffb86c;
   --pink: #ff79c6;
-  --red: #ff5555;
-  --yellow: #f1fa8c;
+  --red: #fb555a;
+  --yellow: #faaf33;
 
   // Estados derivados
   --accent-color-hover: color-mix(in srgb, var(--accent-color) 88%, white);
   // Accent clareado para texto sobre --selection-color (contraste WCAG AA ≥ 4.5:1).
-  --accent-on-selection: #d9b8ff;
+  --accent-on-selection: #bd98d9;
 
   // Fundo do painel visual da tela de login (pode ser cor ou gradiente completo).
   --brand-surface: #21222c;

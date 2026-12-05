@@ -23,3 +23,26 @@
 | PLAT-R17 | Arquivo novo ou alterado de `src/lib`, `src/modules`, `src/components` tem ≥ 95% de linhas, comandos, ramos e funções; o total não cai abaixo de `coverage-baseline.json`; arquivos só de tipos (`types/`, `*.types.ts`) ficam fora (alterada em T-0019); commits só de formatação não contam (adicionada em T-0010) | Mudança sempre testada | `tests/unit/scripts/coverage-rules.test.ts`; etapa "Conferir cobertura" da CI |
 | PLAT-R18 | Código no formato do Prettier; o pre-commit formata os arquivos do commit e a CI recusa arquivo fora do formato (adicionada em T-0011) | PR sem diff de indentação | Etapa "Formatação" da CI (`npm run format:check`) |
 | PLAT-R19 | Merge na `develop` abre (ou atualiza) o PR `develop → main`; o merge na `main` é manual; nesse PR a cobertura confere só o total (adicionada em T-0016) | Release visível sem clique; produção continua decisão humana | `tests/unit/scripts/coverage-rules.test.ts › checksChangedFiles`; `.github/workflows/release-pr.yml` |
+
+## Layout privado
+
+- O Header mantém uma área reservada para futuro filtro ou logotipo, o controle de tema,
+	notificações simuladas e o menu da conta com iniciais, nome e tipo de usuário.
+- A Sidebar separa navegação principal e secundária. Ajuda e Configurações ficam no rodapé,
+	e o usuário pode recolher ou expandir o menu em telas maiores; em telas menores os rótulos
+	permanecem ocultos visualmente, mas os links continuam acessíveis.
+- A cor do avatar é `--user-avatar-background`, definida nos dois temas, sem cor fixa em
+	componentes. As rotas privadas `/help` e `/settings` usam o `EmptyState` enquanto o conteúdo
+	específico não estiver disponível.
+
+## Portal Dev protegido (T-0027, ADR-013)
+
+- O build do Docusaurus fica em `.portal/` (fora de `public/` e do Git): só o Route Handler
+  `/portal/[[...path]]` entrega arquivos, e só depois de `getSession()` validar a sessão no banco.
+- Todo arquivo do portal sai com `Cache-Control: private` (a CDN nunca guarda cópia) e
+  `X-Robots-Tag: noindex`; caminhos com `..` ou fora de `.portal/` respondem 404.
+- `vercel-build` roda `scripts/fetch-portal.mjs` antes do `next build`: `PORTAL_ARCHIVE` extrai
+  um `.tar.gz` local, `PORTAL_DEV_TOKEN` baixa a release `portal-build` do `portal-dev`; na Vercel
+  sem token o deploy falha de propósito.
+- `/documentation` lê `portal-build.json` (commit, data e seções) e usa `<a>` para `/portal`
+  (Route Handler, não página Next).

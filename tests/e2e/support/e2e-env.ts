@@ -16,6 +16,8 @@ export const e2eServerEnv = {
     DIRECT_URL: E2E_DATABASE_URL,
     BETTER_AUTH_URL: E2E_BASE_URL,
     BETTER_AUTH_SECRET: "segredo-apenas-para-testes-e2e-nao-usar-em-producao",
+    // Portal falso (fixture): os testes não dependem do repositório portal-dev.
+    PORTAL_DIR: "tests/e2e/fixtures/portal",
 };
 
 export const testUsers = {

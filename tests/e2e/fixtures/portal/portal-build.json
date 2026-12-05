@@ -1,0 +1,8 @@
+{
+  "commit": "e2e0001",
+  "builtAt": "2026-11-17T20:00:00.000Z",
+  "sections": [
+    { "label": "Frontend", "href": "/portal/docs/frontend" },
+    { "label": "Backend", "href": "/portal/docs/backend" }
+  ]
+}

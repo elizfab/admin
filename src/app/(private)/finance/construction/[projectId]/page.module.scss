@@ -8,9 +8,86 @@
 }
 
 .schedule {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
   margin: 0 0 $space-5;
-  font-size: $font-size-sm;
   color: var(--text-color-secondary);
+}
+
+.scheduleLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-3;
+  font-size: $font-size-sm;
+
+  strong {
+    color: var(--text-color);
+  }
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.editButton {
+  min-height: 44px;
+  padding-right: $space-5;
+  padding-left: $space-5;
+}
+
+.moreButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--text-color-secondary);
+  background: var(--card-background);
+  border: 1px solid var(--border);
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text-color);
+    border-color: var(--accent-color);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px $space-2;
+  border-radius: 999px;
+  font-size: $font-size-xs;
+  font-weight: 700;
+}
+
+.inProgress {
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 18%, var(--card-background));
+}
+
+.done {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 18%, var(--card-background));
+}
+
+.finished {
+  color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color) 18%, var(--card-background));
+}
+
+.notStarted {
+  color: var(--text-color-secondary);
+  background: var(--selection-color);
 }
 
 // Metas, Mão de obra e Materiais em grid de 3 colunas (1 no mobile).
@@ -31,8 +108,25 @@
   gap: $space-3;
   margin-bottom: 0;
   padding: $space-4;
-  background: var(--card-background);
-  border: 1px solid var(--border);
+}
+
+.goalsPanel {
+  background: color-mix(in srgb, var(--blue) 8%, var(--card-background));
+  border-top: 2px solid var(--blue);
+  justify-content: space-between;
+  border-radius: $radius-lg;
+}
+
+.laborPanel {
+  background: color-mix(in srgb, var(--green) 8%, var(--card-background));
+  border-top: 2px solid var(--green);
+  justify-content: space-between;
+  border-radius: $radius-lg;
+}
+
+.materialsPanel {
+  background: color-mix(in srgb, var(--orange) 8%, var(--card-background));
+  border-top: 2px solid var(--orange);
   border-radius: $radius-lg;
 }
 

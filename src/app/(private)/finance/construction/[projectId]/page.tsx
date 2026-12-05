@@ -1,3 +1,11 @@
+import {
+    CalendarDays,
+    CircleAlert,
+    CircleCheck,
+    MoreHorizontal,
+    Pencil,
+    Wallet,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -5,11 +13,12 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/shared/PageHeader/PageHeader";
 import { buttonClassName } from "@/components/ui/Button/Button";
 import { requireSession } from "@/lib/auth/session";
-import { formatCents } from "@/lib/money/money";
 import { currentMonth, formatDay } from "@/lib/dates/month";
-import { ConstructionTabs } from "@/modules/construction/components/ConstructionTabs/ConstructionTabs";
-import { StatCard } from "@/modules/construction/components/StatCard/StatCard";
 import { NotFoundError } from "@/lib/errors/app-error";
+import { formatCents } from "@/lib/money/money";
+import { ConstructionTabs } from "@/modules/construction/components/ConstructionTabs/ConstructionTabs";
+import { ProgressBar } from "@/modules/construction/components/ProgressBar/ProgressBar";
+import { StatCard } from "@/modules/construction/components/StatCard/StatCard";
 import { getConstructionDashboard, getProject, listGoals } from "@/modules/construction/server";
 import { tradeLabel } from "@/modules/construction/types/construction.types";
 import styles from "./page.module.scss";
@@ -34,11 +43,25 @@ export default async function ConstructionDashboardPage({
         listGoals(session.user.id, project.id),
     ]);
     const pendingGoals = goals.filter((goal) => !goal.doneAt);
+    const today = new Date();
+    const status =
+        project.startDate && project.startDate > today
+            ? { label: "Não iniciado", tone: "notStarted" }
+            : dashboard.overall.paidPercent >= 100
+              ? { label: "Concluído", tone: "done" }
+              : project.plannedEndDate && project.plannedEndDate < today
+                ? { label: "Finalizado", tone: "finished" }
+                : { label: "Em andamento", tone: "inProgress" };
 
     return (
         <>
             <PageHeader
                 title={project.name}
+                badge={
+                    <span className={`${styles.status} ${styles[status.tone]}`}>
+                        {status.label}
+                    </span>
+                }
                 description={
                     project.startDate
                         ? `Início ${formatDay(project.startDate)}` +
@@ -47,23 +70,38 @@ export default async function ConstructionDashboardPage({
                               : "")
                         : undefined
                 }
+                action={
+                    <div className={styles.headerActions}>
+                        <Link
+                            href={`/finance/construction/${project.id}/settings`}
+                            className={buttonClassName("secondary", styles.editButton)}
+                        >
+                            <Pencil size={17} aria-hidden="true" />
+                            Editar obra
+                        </Link>
+                        <button type="button" className={styles.moreButton} aria-label="Mais ações">
+                            <MoreHorizontal size={20} aria-hidden="true" />
+                        </button>
+                    </div>
+                }
             />
-            <ConstructionTabs projectId={project.id} active="dashboard" />
-
             <section aria-label="Resumo do investimento" className={styles.stats}>
                 <StatCard
                     label="Investimento total"
                     value={formatCents(dashboard.overall.investmentCents)}
+                    icon={<Wallet size={33} aria-hidden="true" />}
                     footer={`${dashboard.overall.paidPercent}% pago`}
                 />
                 <StatCard
                     label="Total pago"
                     value={formatCents(dashboard.overall.paidCents)}
+                    icon={<CircleCheck size={33} aria-hidden="true" />}
                     tone="ok"
                 />
                 <StatCard
                     label="Falta pagar"
                     value={formatCents(dashboard.overall.remainingCents)}
+                    icon={<CircleAlert size={33} aria-hidden="true" />}
                     tone={dashboard.overall.remainingCents > 0 ? "alert" : "ok"}
                 />
                 <StatCard
@@ -73,19 +111,33 @@ export default async function ConstructionDashboardPage({
                             ? formatCents(dashboard.overall.averagePaidPerDayCents)
                             : "—"
                     }
+                    icon={<CalendarDays size={33} aria-hidden="true" />}
                 />
             </section>
 
+            <ConstructionTabs projectId={project.id} active="dashboard" />
+
             {dashboard.schedule && (
-                <p className={styles.schedule}>
-                    Cronograma: {dashboard.schedule.elapsedDays} dias decorridos ·{" "}
-                    {dashboard.schedule.remainingDays} dias restantes · {dashboard.schedule.percent}
-                    % do prazo
-                </p>
+                <section className={styles.schedule} aria-label="Progresso do cronograma">
+                    <div className={styles.scheduleLabel}>
+                        <span>
+                            Cronograma: {dashboard.schedule.elapsedDays} dias decorridos ·{" "}
+                            {dashboard.schedule.remainingDays} dias restantes
+                        </span>
+                        <strong>{dashboard.schedule.percent}% do prazo</strong>
+                    </div>
+                    <ProgressBar
+                        value={dashboard.schedule.percent}
+                        label="Progresso do cronograma"
+                    />
+                </section>
             )}
 
             <div className={styles.panels}>
-                <section aria-labelledby="goals-heading" className={styles.panel}>
+                <section
+                    aria-labelledby="goals-heading"
+                    className={`${styles.panel} ${styles.goalsPanel}`}
+                >
                     <h2 id="goals-heading" className={styles.panelTitle}>
                         Metas — {dashboard.goals.percent}% ({dashboard.goals.done}/
                         {dashboard.goals.total})
@@ -116,7 +168,10 @@ export default async function ConstructionDashboardPage({
                     </Link>
                 </section>
 
-                <section aria-labelledby="labor-heading" className={styles.panel}>
+                <section
+                    aria-labelledby="labor-heading"
+                    className={`${styles.panel} ${styles.laborPanel}`}
+                >
                     <h2 id="labor-heading" className={styles.panelTitle}>
                         Mão de obra — {dashboard.labor.paidPercent}% pago
                     </h2>
@@ -142,7 +197,10 @@ export default async function ConstructionDashboardPage({
                     </Link>
                 </section>
 
-                <section aria-labelledby="materials-heading" className={styles.panel}>
+                <section
+                    aria-labelledby="materials-heading"
+                    className={`${styles.panel} ${styles.materialsPanel}`}
+                >
                     <h2 id="materials-heading" className={styles.panelTitle}>
                         Materiais — {dashboard.materials.paidPercent}% pago
                     </h2>

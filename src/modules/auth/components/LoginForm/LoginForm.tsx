@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { Eye, EyeOff } from "lucide-react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
@@ -49,6 +49,7 @@ export function LoginForm() {
                     <Image
                         src="/admin.png"
                         alt=""
+                        loading="eager"
                         width={56}
                         height={56}
                         className={styles.brandIcon}

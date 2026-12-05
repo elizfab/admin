@@ -4,18 +4,23 @@
   display: flex;
   gap: $space-2;
   overflow-x: auto;
-  padding-bottom: $space-2;
+  // padding-bottom: $space-2;
   margin-bottom: $space-4;
   border-bottom: 1px solid var(--border);
 }
 
 .tab {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
   padding: $space-2 $space-3;
   font-size: $font-size-sm;
   font-weight: 600;
   color: var(--text-color-secondary);
   text-decoration: none;
-  border-radius: $radius-sm;
+  // border-radius: $radius-sm;
+
+  border-radius: $radius-sm $radius-sm 0 0;
   white-space: nowrap;
 
   &:hover {
@@ -29,6 +34,7 @@
 }
 
 .active {
-  color: var(--accent-on-selection);
-  background: var(--selection-color);
+  color: var(--text-color);
+  background: var(--construction-tab-active-background);
+  border-bottom: 2px solid var(--accent-color);
 }

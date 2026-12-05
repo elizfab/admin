@@ -51,3 +51,23 @@
     background: color-mix(in srgb, var(--red) 88%, black);
   }
 }
+
+.soft {
+  color: var(--text-color);
+  background: color-mix(in srgb, var(--accent-color) 28%, var(--card-background));
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent-color) 40%, var(--card-background));
+  }
+}
+
+.size1 {
+  padding: $space-1 $space-2;
+  font-size: $font-size-xs;
+}
+
+.size3 {
+  min-height: 44px;
+  padding: $space-3 $space-5;
+  font-size: $font-size-md;
+}

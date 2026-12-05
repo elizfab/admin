@@ -27,7 +27,7 @@ Legenda: ⬜ não iniciada · 🟨 em andamento · ✅ concluída
 | 01 | [`setup/01-ambiente-e-estrutura`](setup/01-ambiente-e-estrutura/README.md) | Instalar, rodar e entender as pastas | ✅ (referência) |
 | 02 | [`setup/02-conteudo`](setup/02-conteudo/README.md) | Criar páginas, categorias e usar os componentes | ✅ (referência) |
 | 03 | [`setup/03-tema-e-configuracao`](setup/03-tema-e-configuracao/README.md) | `docusaurus.config.ts`, tema, busca e Mermaid | ✅ (referência) |
-| 04 | [`setup/04-integracao-admin`](setup/04-integracao-admin/README.md) | Build para o Admin, release, deploy hook e repositório privado | ⬜ |
+| 04 | [`setup/04-integracao-admin`](setup/04-integracao-admin/README.md) | Build para o Admin, release, deploy hook e repositório privado | 🟨 |
 
 ## 3. Estrutura do repositório
 
