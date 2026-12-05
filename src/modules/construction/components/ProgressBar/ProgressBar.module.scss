@@ -1,0 +1,28 @@
+@use "@/styles/abstracts" as *;
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.track {
+  flex: 1;
+  height: 10px;
+  overflow: hidden;
+  background: var(--border);
+  border-radius: 999px;
+
+  span {
+    display: block;
+    height: 100%;
+    background: var(--green);
+    border-radius: inherit;
+  }
+}
+
+.wrapper strong {
+  min-width: 3ch;
+  font-size: $font-size-sm;
+  text-align: right;
+}

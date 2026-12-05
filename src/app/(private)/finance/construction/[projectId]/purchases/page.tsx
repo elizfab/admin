@@ -1,29 +1,30 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PageHeader } from "@/components/shared/PageHeader/PageHeader";
-import { buttonClassName } from "@/components/ui/Button/Button";
 import { requireSession } from "@/lib/auth/session";
 import { formatDay, today } from "@/lib/dates/month";
-import { formatCents } from "@/lib/money/money";
 import { NotFoundError } from "@/lib/errors/app-error";
-import { ConstructionTabs } from "@/modules/construction/components/ConstructionTabs/ConstructionTabs";
-import { DataTable } from "@/modules/construction/components/DataTable/DataTable";
-import { DeleteButton } from "@/modules/construction/components/DeleteButton/DeleteButton";
+import { formatCents } from "@/lib/money/money";
+import {
+    createPurchaseAction,
+    deletePurchaseAction,
+    payInstallmentAction,
+} from "@/modules/construction/actions/purchase.actions";
+import { ConstructionFormDialog } from "@/modules/construction/components/ConstructionFormDialog/ConstructionFormDialog";
+import { PurchaseForm } from "@/modules/construction/components/ConstructionForms/ConstructionForms";
 import {
     PayInstallmentForm,
     UnpayInstallmentButton,
 } from "@/modules/construction/components/ConstructionForms/SettingsForms";
-import {
-    deletePurchaseAction,
-    payInstallmentAction,
-} from "@/modules/construction/actions/purchase.actions";
+import { ConstructionTabs } from "@/modules/construction/components/ConstructionTabs/ConstructionTabs";
+import { DataTable } from "@/modules/construction/components/DataTable/DataTable";
+import { DeleteButton } from "@/modules/construction/components/DeleteButton/DeleteButton";
+import { getProject, listPurchases } from "@/modules/construction/server";
 import {
     paymentMethodLabel,
     purchaseStatusLabel,
 } from "@/modules/construction/types/construction.types";
-import { getProject, listPurchases } from "@/modules/construction/server";
 import styles from "./page.module.scss";
 
 export const metadata: Metadata = {
@@ -49,12 +50,18 @@ export default async function ConstructionPurchasesPage({
             <PageHeader
                 title={`${project.name} — Compras de material`}
                 action={
-                    <Link
-                        href={`/finance/construction/${project.id}/purchases/new`}
-                        className={buttonClassName("primary")}
+                    <ConstructionFormDialog
+                        label="Nova compra"
+                        title="Nova compra"
+                        description="Registre materiais, fornecedor, valor, parcelas e pagamento."
                     >
-                        Nova compra
-                    </Link>
+                        <PurchaseForm
+                            action={createPurchaseAction.bind(null, project.id)}
+                            areas={project.areas}
+                            defaultDate={defaultDate}
+                            cancelHref={`/finance/construction/${project.id}/purchases`}
+                        />
+                    </ConstructionFormDialog>
                 }
             />
             <ConstructionTabs projectId={project.id} active="purchases" />

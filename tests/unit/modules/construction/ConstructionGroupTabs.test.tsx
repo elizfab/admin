@@ -7,7 +7,10 @@ describe("ConstructionGroupTabs", () => {
         render(<ConstructionGroupTabs grupo="lavanderia" />);
 
         const tabs = screen.getAllByRole("tab");
-        expect(tabs.map((tab) => tab.textContent)).toEqual(["Lavanderia", "Residência"]);
+        expect(tabs.map((tab) => tab.textContent)).toEqual([
+            "Lavanderia0 obras",
+            "Residência0 obras",
+        ]);
         expect(tabs[0]).toHaveAttribute("href", "/finance/construction?grupo=lavanderia");
         expect(tabs[0]).toHaveAttribute("aria-selected", "true");
         expect(tabs[1]).toHaveAttribute("aria-selected", "false");
@@ -27,7 +30,7 @@ describe("ConstructionGroupTabs", () => {
         render(<ConstructionGroupTabs grupo="residencia" />);
 
         expect(screen.queryByRole("tab", { name: "Sem categoria" })).not.toBeInTheDocument();
-        expect(screen.getByRole("tab", { name: "Residência" })).toHaveAttribute(
+        expect(screen.getByRole("tab", { name: "Residência 0 obras" })).toHaveAttribute(
             "aria-selected",
             "true",
         );

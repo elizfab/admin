@@ -3,23 +3,23 @@ import { notFound } from "next/navigation";
 
 import { PageHeader } from "@/components/shared/PageHeader/PageHeader";
 import { requireSession } from "@/lib/auth/session";
+import { dayToInput, formatDay } from "@/lib/dates/month";
 import { NotFoundError } from "@/lib/errors/app-error";
-import { ConstructionTabs } from "@/modules/construction/components/ConstructionTabs/ConstructionTabs";
+import { formatCents } from "@/lib/money/money";
+import { deleteGoalAction } from "@/modules/construction/actions/goal.actions";
+import { addAreaAction, updateProjectAction } from "@/modules/construction/actions/project.actions";
+import { deletePurchaseAction } from "@/modules/construction/actions/purchase.actions";
+import { deleteServiceAction } from "@/modules/construction/actions/service.actions";
+import { ConstructionFormDialog } from "@/modules/construction/components/ConstructionFormDialog/ConstructionFormDialog";
 import {
     AddAreaForm,
     ProjectSettingsForm,
 } from "@/modules/construction/components/ConstructionForms/SettingsForms";
-import { DeleteButton } from "@/modules/construction/components/DeleteButton/DeleteButton";
+import { ConstructionTabs } from "@/modules/construction/components/ConstructionTabs/ConstructionTabs";
 import { DataTable } from "@/modules/construction/components/DataTable/DataTable";
-import { formatDay } from "@/lib/dates/month";
-import { addAreaAction, updateProjectAction } from "@/modules/construction/actions/project.actions";
-import { deleteGoalAction } from "@/modules/construction/actions/goal.actions";
-import { deleteServiceAction } from "@/modules/construction/actions/service.actions";
-import { deletePurchaseAction } from "@/modules/construction/actions/purchase.actions";
+import { DeleteButton } from "@/modules/construction/components/DeleteButton/DeleteButton";
 import { getProject, listGoals, listPurchases, listServices } from "@/modules/construction/server";
-import { formatCents } from "@/lib/money/money";
 import { serviceStatusLabel } from "@/modules/construction/types/construction.types";
-import { dayToInput } from "@/lib/dates/month";
 import styles from "./page.module.scss";
 
 export const metadata: Metadata = {
@@ -47,24 +47,34 @@ export default async function ConstructionSettingsPage({
 
     return (
         <>
-            <PageHeader title={`${project.name} — Dados da obra`} />
+            <PageHeader
+                title={`${project.name} — Dados da obra`}
+                action={
+                    <ConstructionFormDialog
+                        label="Editar dados"
+                        title="Editar dados da obra"
+                        description="Atualize nome, datas e categorias sem alterar os registros financeiros."
+                    >
+                        <ProjectSettingsForm
+                            action={updateAction}
+                            project={{
+                                name: project.name,
+                                startDate: project.startDate ? dayToInput(project.startDate) : null,
+                                plannedEndDate: project.plannedEndDate
+                                    ? dayToInput(project.plannedEndDate)
+                                    : null,
+                                categoryIds: project.categoryIds,
+                            }}
+                        />
+                    </ConstructionFormDialog>
+                }
+            />
             <ConstructionTabs projectId={project.id} active="settings" />
 
             <section className={styles.section} aria-labelledby="project-data">
                 <h2 id="project-data" className={styles.sectionTitle}>
                     Dados da obra
                 </h2>
-                <ProjectSettingsForm
-                    action={updateAction}
-                    project={{
-                        name: project.name,
-                        startDate: project.startDate ? dayToInput(project.startDate) : null,
-                        plannedEndDate: project.plannedEndDate
-                            ? dayToInput(project.plannedEndDate)
-                            : null,
-                        categoryIds: project.categoryIds,
-                    }}
-                />
             </section>
 
             <section className={styles.section} aria-labelledby="areas">
@@ -78,7 +88,13 @@ export default async function ConstructionSettingsPage({
                         </li>
                     ))}
                 </ul>
-                <AddAreaForm action={addArea} />
+                <ConstructionFormDialog
+                    label="Adicionar ambiente"
+                    title="Novo ambiente"
+                    description="Adicione um ambiente para vincular serviços, compras e metas."
+                >
+                    <AddAreaForm action={addArea} />
+                </ConstructionFormDialog>
             </section>
 
             <section className={styles.section} aria-labelledby="danger">

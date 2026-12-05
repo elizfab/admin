@@ -13,6 +13,44 @@
   color: var(--text-color);
 }
 
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.stepBadge {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--background);
+  background: var(--accent-color);
+  border-radius: $radius-sm;
+  font-weight: 800;
+}
+
+.sectionDescription {
+  margin: $space-1 0 0;
+  color: var(--text-color-secondary);
+  font-size: $font-size-sm;
+}
+
+.iconAction {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;

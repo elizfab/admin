@@ -10,6 +10,7 @@ type ConstructionGroupTabsProps = {
     grupo: ObraGrupoId | "sem-categoria";
     /** Mostra a sub-aba "Sem categoria" só quando existe obra sem categoria. */
     showUncategorized?: boolean;
+    counts?: Record<string, number>;
 };
 
 /**
@@ -19,6 +20,7 @@ type ConstructionGroupTabsProps = {
 export function ConstructionGroupTabs({
     grupo,
     showUncategorized = false,
+    counts = {},
 }: ConstructionGroupTabsProps) {
     const abas: { id: string; label: string; href: string }[] = [
         ...OBRA_GRUPOS.map((g) => ({
@@ -48,9 +50,14 @@ export function ConstructionGroupTabs({
                         aria-selected={aba.id === grupo}
                         className={cn(styles.tab, aba.id === grupo && styles.active)}
                     >
-                        {aba.label}
+                        <strong>{aba.label}</strong>
+                        <span>{counts[aba.id] ?? 0} obras</span>
                     </Link>
                 ))}
+                <button type="button" className={styles.newCategory} disabled>
+                    <span aria-hidden="true">+</span>
+                    Nova categoria
+                </button>
             </div>
         </nav>
     );

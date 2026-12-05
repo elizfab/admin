@@ -4,6 +4,47 @@
   color: var(--text-color-secondary);
 }
 
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.stepBadge {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--background);
+  background: var(--accent-color);
+  border-radius: $radius-sm;
+  font-weight: 800;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: $font-size-lg;
+}
+
+.sectionDescription {
+  margin: $space-1 0 0;
+  color: var(--text-color-secondary);
+  font-size: $font-size-sm;
+}
+
 .sub {
   display: block;
   font-size: $font-size-xs;

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { requireSession } from "@/lib/auth/session";
 import { createProjectAction } from "@/modules/construction/actions/project.actions";
-import { ConstructionProjectGrid } from "@/modules/construction/components/ConstructionProjectGrid/ConstructionProjectGrid";
 import { ConstructionGroupTabs } from "@/modules/construction/components/ConstructionGroupTabs/ConstructionGroupTabs";
+import { ConstructionProjectGrid } from "@/modules/construction/components/ConstructionProjectGrid/ConstructionProjectGrid";
 import { NewConstructionProjectDialog } from "@/modules/construction/components/NewConstructionProjectDialog/NewConstructionProjectDialog";
 import {
-    OBRA_CATEGORIAS,
-    OBRA_GRUPOS,
     categoriasDoGrupo,
     grupoDaCategoria,
+    OBRA_CATEGORIAS,
+    OBRA_GRUPOS,
     type ObraGrupoId,
 } from "@/modules/construction/constants/categories";
 import {
@@ -17,7 +18,6 @@ import {
     listProjectCards,
     PROJECT_CARDS_PAGE_SIZE,
 } from "@/modules/construction/server";
-import { requireSession } from "@/lib/auth/session";
 import { FinanceLayout } from "@/modules/finance/components/FinanceLayout/FinanceLayout";
 
 import styles from "./page.module.scss";
@@ -57,7 +57,10 @@ export default async function ConstructionPage({
         const base = `/finance/construction?categoria=${categoriaValida.id}`;
 
         return (
-            <FinanceLayout current="construction">
+            <FinanceLayout
+                current="construction"
+                actions={<NewConstructionProjectDialog action={createProjectAction} />}
+            >
                 <nav aria-label="Trilha" className={styles.breadcrumb}>
                     <Link href={`/finance/construction?grupo=${grupo?.id ?? "lavanderia"}`}>
                         {grupo?.label ?? "Construção"}
@@ -65,9 +68,6 @@ export default async function ConstructionPage({
                     <span aria-hidden="true">›</span>
                     <span aria-current="page">{categoriaValida.label}</span>
                 </nav>
-                <div className={styles.toolbar}>
-                    <NewConstructionProjectDialog action={createProjectAction} />
-                </div>
                 {items.length === 0 ? (
                     <p className={styles.empty}>
                         Nenhuma obra em “{categoriaValida.label}” ainda. Use “Nova obra” e marque
@@ -96,18 +96,19 @@ export default async function ConstructionPage({
         const { uncategorized } = await countProjectsByCategory(session.user.id);
 
         return (
-            <FinanceLayout current="construction">
+            <FinanceLayout
+                current="construction"
+                actions={<NewConstructionProjectDialog action={createProjectAction} />}
+            >
                 <nav aria-label="Trilha" className={styles.breadcrumb}>
                     <Link href="/finance/construction">Construção</Link>
                     <span aria-hidden="true">›</span>
                     <span aria-current="page">Sem categoria</span>
                 </nav>
-                <div className={styles.toolbar}>
-                    <NewConstructionProjectDialog action={createProjectAction} />
-                </div>
                 <ConstructionGroupTabs
                     grupo="sem-categoria"
                     showUncategorized={uncategorized > 0}
+                    counts={{ "sem-categoria": uncategorized }}
                 />
                 {items.length === 0 ? (
                     <p className={styles.empty}>Nenhuma obra sem categoria.</p>
@@ -130,47 +131,42 @@ export default async function ConstructionPage({
     const grupo: ObraGrupoId = grupoValido?.id ?? "lavanderia";
     const { counts, uncategorized } = await countProjectsByCategory(session.user.id);
     const categorias = categoriasDoGrupo(grupo);
+    const groupCategoryIds = categorias.map((categoria) => categoria.id);
+    const { items, hasMore } = await listProjectCards(
+        session.user.id,
+        { categoryIds: groupCategoryIds },
+        offset,
+    );
+    const groupCounts = Object.fromEntries(
+        OBRA_GRUPOS.map((group) => [
+            group.id,
+            categoriasDoGrupo(group.id).reduce(
+                (total, categoria) => total + (counts.get(categoria.id) ?? 0),
+                0,
+            ),
+        ]),
+    );
+    groupCounts[SEM_CATEGORIA] = uncategorized;
 
     return (
-        <FinanceLayout current="construction">
-            <div className={styles.toolbar}>
-                <NewConstructionProjectDialog action={createProjectAction} />
-            </div>
-
-            <ConstructionGroupTabs grupo={grupo} showUncategorized={uncategorized > 0} />
-
-            {categorias.length === 0 ? (
-                <div className={styles.emptyState}>
-                    <p className={styles.empty}>
-                        Nenhuma categoria cadastrada neste grupo ainda. Use “Nova obra” e marque uma
-                        categoria para organizar as obras aqui.
-                    </p>
-                    <NewConstructionProjectDialog action={createProjectAction} />
-                </div>
-            ) : (
-                <ul className={styles.categoryGrid} aria-label="Categorias de obras">
-                    {categorias.map((categoria) => {
-                        const total = counts.get(categoria.id) ?? 0;
-                        return (
-                            <li key={categoria.id}>
-                                <Link
-                                    href={`/finance/construction?categoria=${categoria.id}`}
-                                    className={styles.categoryCard}
-                                >
-                                    <span className={styles.categoryName}>{categoria.label}</span>
-                                    <span className={styles.categoryCount}>
-                                        {total === 0
-                                            ? "Nenhuma obra"
-                                            : total === 1
-                                              ? "1 obra"
-                                              : `${total} obras`}
-                                    </span>
-                                </Link>
-                            </li>
-                        );
-                    })}
-                </ul>
-            )}
+        <FinanceLayout
+            current="construction"
+            actions={<NewConstructionProjectDialog action={createProjectAction} />}
+        >
+            <ConstructionGroupTabs
+                grupo={grupo}
+                showUncategorized={uncategorized > 0}
+                counts={groupCounts}
+            />
+            <ConstructionProjectGrid
+                projects={items}
+                hasMore={hasMore}
+                moreHref={
+                    hasMore
+                        ? `/finance/construction?grupo=${grupo}&offset=${offset + PROJECT_CARDS_PAGE_SIZE}`
+                        : undefined
+                }
+            />
         </FinanceLayout>
     );
 }

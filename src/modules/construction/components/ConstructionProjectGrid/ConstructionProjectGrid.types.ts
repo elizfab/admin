@@ -4,6 +4,9 @@ export type ConstructionProjectCard = {
     startDate: Date | null;
     plannedEndDate: Date | null;
     categoryIds?: string[];
+    investmentCents?: number;
+    paidCents?: number;
+    remainingCents?: number;
 };
 
 export type ConstructionProjectGridProps = {

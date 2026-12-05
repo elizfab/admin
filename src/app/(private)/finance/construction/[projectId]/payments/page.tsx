@@ -3,17 +3,24 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PageHeader } from "@/components/shared/PageHeader/PageHeader";
-import { buttonClassName } from "@/components/ui/Button/Button";
 import { requireSession } from "@/lib/auth/session";
 import { formatDay } from "@/lib/dates/month";
-import { formatCents } from "@/lib/money/money";
 import { NotFoundError } from "@/lib/errors/app-error";
+import { formatCents } from "@/lib/money/money";
+import {
+    createServicePaymentAction,
+    deleteServicePaymentAction,
+} from "@/modules/construction/actions/payment.actions";
+import { ConstructionFormDialog } from "@/modules/construction/components/ConstructionFormDialog/ConstructionFormDialog";
+import {
+    PaymentForm,
+    type PaymentServiceOption,
+} from "@/modules/construction/components/ConstructionForms/ConstructionForms";
 import { ConstructionTabs } from "@/modules/construction/components/ConstructionTabs/ConstructionTabs";
 import { DataTable } from "@/modules/construction/components/DataTable/DataTable";
 import { DeleteButton } from "@/modules/construction/components/DeleteButton/DeleteButton";
-import { deleteServicePaymentAction } from "@/modules/construction/actions/payment.actions";
+import { getProject, listPayments, listServices } from "@/modules/construction/server";
 import { paymentMethodLabel } from "@/modules/construction/types/construction.types";
-import { getProject, listPayments } from "@/modules/construction/server";
 import styles from "./page.module.scss";
 
 export const metadata: Metadata = {
@@ -32,18 +39,47 @@ export default async function ConstructionPaymentsPage({
     });
 
     const payments = await listPayments(session.user.id, project.id);
+    const options: PaymentServiceOption[] = (await listServices(session.user.id, project.id))
+        .filter((service) => service.remainingCents > 0)
+        .map((service) => ({
+            id: service.id,
+            label: service.label,
+            professionalName: service.professionalName,
+            contractedCents: service.contractedCents,
+            paidCents: service.paidCents,
+            remainingCents: service.remainingCents,
+        }));
 
     return (
         <>
             <PageHeader
                 title={`${project.name} — Pagamentos`}
                 action={
-                    <Link
-                        href={`/finance/construction/${project.id}/payments/new`}
-                        className={buttonClassName("primary")}
+                    <ConstructionFormDialog
+                        label="Registrar pagamento"
+                        title="Registrar pagamento"
+                        description="Registre um pagamento de serviço e atualize os totais da obra."
                     >
-                        Registrar pagamento
-                    </Link>
+                        {options.length > 0 ? (
+                            <PaymentForm
+                                action={createServicePaymentAction}
+                                services={options}
+                                cancelHref={`/finance/construction/${project.id}/payments`}
+                            />
+                        ) : (
+                            <>
+                                <p>
+                                    Todos os serviços estão quitados. Cadastre um novo serviço
+                                    primeiro para registrar um pagamento.
+                                </p>
+                                <p>
+                                    <Link href={`/finance/construction/${project.id}/services/new`}>
+                                        Cadastrar serviço
+                                    </Link>
+                                </p>
+                            </>
+                        )}
+                    </ConstructionFormDialog>
                 }
             />
             <ConstructionTabs projectId={project.id} active="payments" />
