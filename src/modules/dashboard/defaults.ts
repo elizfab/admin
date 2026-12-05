@@ -12,7 +12,7 @@ export const defaultDashboardModules: CreateDashboardModuleInput[] = [
             "Acesso ao portal de documentação. Para desenvolvedores e interessados em conhecer a aplicação.",
         href: "/documentation",
         icon: "FilePenLine",
-        status: "SOON",
+        status: "AVAILABLE",
     },
     {
         slug: "finance",

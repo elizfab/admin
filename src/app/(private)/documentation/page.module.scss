@@ -1,0 +1,54 @@
+@use "@/styles/abstracts" as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.sectionsTitle {
+  margin: 0 0 $space-3;
+  font-size: $font-size-md;
+}
+
+.sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: $space-3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+  padding: $space-4;
+  font-weight: 600;
+  color: var(--text-color);
+  text-decoration: none;
+  background: var(--card-background);
+  border: 1px solid var(--border);
+  border-radius: $radius-md;
+
+  &:hover {
+    border-color: var(--accent-color);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  svg {
+    flex-shrink: 0;
+    color: var(--text-color-secondary);
+  }
+}
+
+.meta {
+  margin: 0;
+  font-size: $font-size-xs;
+  color: var(--text-color-secondary);
+}
