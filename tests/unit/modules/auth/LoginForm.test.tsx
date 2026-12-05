@@ -57,4 +57,32 @@ describe("LoginForm", () => {
 
         expect(await screen.findByRole("alert")).toHaveTextContent("Muitas tentativas");
     });
+
+    it("alterna a visibilidade da senha", () => {
+        render(<LoginForm />);
+
+        const password = screen.getByLabelText("Senha");
+        expect(password).toHaveAttribute("type", "password");
+
+        fireEvent.click(screen.getByRole("button", { name: "Mostrar senha" }));
+
+        expect(password).toHaveAttribute("type", "text");
+        expect(screen.getByRole("button", { name: "Ocultar senha" })).toHaveAttribute(
+            "aria-pressed",
+            "true",
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Ocultar senha" }));
+
+        expect(password).toHaveAttribute("type", "password");
+    });
+
+    it("mostra 'Entrando…' e desabilita o botão durante o envio", async () => {
+        signInEmail.mockReturnValue(new Promise(() => {}));
+        render(<LoginForm />);
+
+        fillAndSubmit("admin@example.com", "senha-correta-123");
+
+        expect(await screen.findByRole("button", { name: "Entrando…" })).toBeDisabled();
+    });
 });
